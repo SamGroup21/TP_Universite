@@ -1,9 +1,8 @@
 from Liste_chainee import *
 
-def insertAfter(elt,val) :
-    
-    
 
+
+    
 
 def  InsertInSorted(liste,val) :
     if liste.nb==0 :              #on verifie la longuer de la liste
@@ -57,7 +56,7 @@ def isValid(self)->bool :
     return 0<=self.h<=24 and 0<=self.m<=60 and 0<=self.s<=60
 
 
-def __add__(self,another :Instant) ->  :
+def __add__(self,another :Instant) :
     
     s = self.s +another.s
     if(s>59) :

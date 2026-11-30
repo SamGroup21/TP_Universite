@@ -80,8 +80,6 @@ def delAt(lst:Liste,n:int):
 
 #question a et b
 
-<<<<<<< Updated upstream
-=======
 # FICHE DE TD 11 :
 
 
@@ -195,7 +193,6 @@ def prog() :
     
 prog()
     
->>>>>>> Stashed changes
     
 
     
