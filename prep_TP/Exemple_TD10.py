@@ -218,6 +218,7 @@ def retrait_etudiant(liste) :
 
 # FICHE  DE TP 5 :INITIATION AU DEVELOPPEMENT :
 
+# PARTIE 1
 
 class Etudiant :
     def __init__(self,nom,prenom,anne_naissance,moyenne,promotion) :
@@ -226,6 +227,8 @@ class Etudiant :
         self.anne_naissance = anne_naissance
         self.moyenne = moyenne
         self.promotion = promotion
+        
+
         
 
 
@@ -287,13 +290,59 @@ def trier_etudiant(liste) :
                
     return liste
 
-def major_promotion() :
+
+
+# def prog():
+#     #etudiant1 = Etudiant("Isaac","Ibrahim",2000,50,2)
+#     #print(etudiant1.nom)
+#     #print(etudiant1.prenom)
+#     liste = []
+#     liste.append(saisir_information())
+#     afficher_etudiant(liste)
+#     ajouter_etudiant(liste)
+#     afficher_etudiant(liste)
+#     #qui = input("vous chercher qui : ")
+#     #rechercher_etudiant(liste,qui)
+#     #suprimme = input("on supprime qui : ")
+#     #retrait_etudiant(liste,suprimme)
+#     trier_etudiant(liste)
+    
+    
+# prog()
     
     
     
+# PARTI 2 :
 
+#PARTIE 2 :
 
+def sauvegarder_liste(liste:list,fichier) :
+    with open(fichier, "w", encoding="utf-8") as fichier :
+        for etudiant in liste :
+            fichier.write(f"{etudiant}\n")
+    
 
+def recuperer_fichier(fichier1) :
+    liste = []
+    with open(fichier1, "r", encoding="utf-8") as fichier :
+        for ligne in fichier:
+            if ligne.strip() :
+                info = ligne.strip().split(";")
+                etudiant = Etudiant(info[0],info[1],info[2],float(info[3]),info[4])               
+                liste.append(etudiant)
+                
+    print("la recuperation est : ")           
+    for donne in liste :
+         print(donne)
+         
+    return liste
+
+# def modifier_fichier(fichier)
+            
+
+    
+    
+    
 
 
 def prog():
@@ -302,20 +351,21 @@ def prog():
     #print(etudiant1.prenom)
     liste = []
     liste.append(saisir_information())
-    afficher_etudiant(liste)
+    #afficher_etudiant(liste)
     ajouter_etudiant(liste)
-    afficher_etudiant(liste)
+    #afficher_etudiant(liste)
     #qui = input("vous chercher qui : ")
     #rechercher_etudiant(liste,qui)
     #suprimme = input("on supprime qui : ")
     #retrait_etudiant(liste,suprimme)
-    trier_etudiant(liste)
+    #trier_etudiant(liste)
+    sauvegarder_liste(liste,"etudiant.txt")
+    recuperer_fichier("etudiant.txt")
+    
+    
     
     
 prog()
-    
-    
-    
     
     
     
