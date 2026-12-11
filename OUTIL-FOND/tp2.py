@@ -67,3 +67,32 @@ A=[[2,6,4],[1,3,4],[4,4,8]]
 b=[10,3,4]    
 descente(A,b)  
 print(A)
+
+#exercice 5
+
+def elimination_up(A,b,j) :
+    n=len(A)
+    pivot_val=A[j][j]
+    
+    for i in range(j):
+        facteur=A[i][j]/pivot_val
+        
+        for k in range(j,n):
+            A[i][k] = A[i][k]- facteur*A[j][k]
+            
+        b[i] = b[i]-facteur*b[j]
+        
+#exercice 6
+        
+def remontee(A,b) :
+    n=len(A)
+    descente(A,b)
+    for j in range(n-1):
+        elimination_up(A,b,j)
+        
+A=[[2,6,4],[1,3,4],[4,4,8]]
+b=[10,3,4]    
+remontee(A,b)
+print(A)
+print(b)
+    

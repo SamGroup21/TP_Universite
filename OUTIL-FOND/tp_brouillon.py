@@ -62,6 +62,8 @@ def elimination_up(A, b, j):
         b[i] = b[i] - facteur * b[j]
         
 
+        
+
 
 
 
