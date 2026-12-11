@@ -96,3 +96,16 @@ remontee(A,b)
 print(A)
 print(b)
     
+    
+#exercice 7
+
+def resoudre_diagonal(A,b) :
+    n=len(A)
+    x=[]
+    for i in range(n):
+        x.append(b[i]/A[i][i])
+        return x
+   
+A=[[2,6,4],[1,3,4],[4,4,8]]
+b=[10,3,4] 
+resoudre_diagonal(A,b)
