@@ -235,6 +235,15 @@ def calcul_derivee(pol):
     return resultat
 
 
+
+
+
+
+
+
+
+
+
 def prog():
     p = Polynome()
     modifPolynome(p,[1,2,-3,2])
