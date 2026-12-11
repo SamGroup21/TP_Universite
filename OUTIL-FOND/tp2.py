@@ -1,3 +1,8 @@
+# TP2 : PIVOT DE GAUSS
+
+
+# exercice 1
+
 def affichage(A):
     nb_ligne=len(A)
     nb_colonne=len(A[0])
@@ -8,6 +13,8 @@ def affichage(A):
         print()
            
 affichage([[2,6,4],[1,3,4],[4,4,8]])
+
+# exercice 3
 
 def pivot(A,b,j) :
     nb_ligne = len(A)
@@ -25,3 +32,38 @@ b=[10,3,4]
 pivot(A,b,0)  
 print(A) 
         
+        
+def elimination_down(A,b,j) :
+    n = len(A)
+    #nb_colonne = len(A[0])
+    pivot_val =A[j][j]
+    
+    for i in range(j+1,n):
+        facteur= A[i][j]/pivot_val
+        
+        A[i][j] = 0
+        for k in range(j+1,n):
+            A[i][k] = A[i][k] - facteur*A[j][k]
+            
+        b[i] = b[i]-facteur*b[j]
+    
+
+#A=[[2,6,4],[1,3,4],[4,4,8]]
+#b=[10,3,4]    
+#elimination_down(A,b,0)  
+#print(A)
+
+
+#exercice 4
+            
+def descente(A,b) :
+    n=len(A)
+    for j in range(n-1) :
+        pivot(A,b,j)
+        elimination_down(A,b,j)
+        
+
+A=[[2,6,4],[1,3,4],[4,4,8]]
+b=[10,3,4]    
+descente(A,b)  
+print(A)
