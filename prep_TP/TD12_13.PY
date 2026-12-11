@@ -191,5 +191,66 @@ def prog() :
     
 prog()
 
+
+
+#Fiche de TD 13
+
+#Exercice 2
+
+class Polynome:
+    def __init__(self, d=0, c=[0]):
+        self.deg= d
+        self.coef = c
+        
+#QUESTION A
+        
+def modifPolynome(pol,lst) :
+    pol.deg = len(lst)-1
+    pol.coef = lst
+
+def afficherPolynome(pol) :
+    for i in range (0,pol.deg):
+        print(pol.coef[pol.deg-i],"*X^",pol.deg-i,end=" + ")
+        
+    print(pol.coef[0])
+    
+    
+#QUESTION B :
+#calcul de de f(x)
+    
+def calcul(pol,val) :
+    res=0.0
+    for i in range (0,pol.deg+1) :
+        res = res + pol.coef[i]*pow(val,i)
+    return res
+
+#QUESTION C :
+#calcul de la derivee
+
+def calcul_derivee(pol):
+    resultat = []
+    for i in range (0,pol.deg) :
+        resultat.append((i + 1) * pol.coef[i+1])
+        
+    return resultat
+
+
+def prog():
+    p = Polynome()
+    modifPolynome(p,[1,2,-3,2])
+    print([1,2,-3,2])
+    print("Polynome = ",end=" ")
+    afficherPolynome(p)
+    print("p(3))=",calcul(p,3))
+    print("la derivee est ",calcul_derivee(p))
+    print("la derivee est donc ",calcul_derivee(p))
+    
+    
+    
+    
+if __name__=="__main__":
+    prog()
+
+
   
         
