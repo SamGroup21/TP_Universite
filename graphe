@@ -1,0 +1,17 @@
+digraph {
+	A
+	B
+	E
+	D
+	C
+	A -> B
+	A -> E
+	B -> A
+	B -> D
+	B -> E
+	E -> A
+	E -> B
+	E -> C
+	D -> B
+	C -> E
+}
